@@ -19,6 +19,10 @@ jobs:
           activate-environment: snv-benchmark
           channels: bioconda,conda-forge,defaults
 
+      - name: Set up Strelka2's separate environment
+        shell: bash -l {0}
+        run: conda env create -f envs/strelka.yml
+
       - name: Generate synthetic fixture
         shell: bash -l {0}
         run: python scripts/generate_fixture.py --outdir tests/fixtures --seed 7

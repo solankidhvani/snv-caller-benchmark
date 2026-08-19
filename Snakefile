@@ -196,9 +196,9 @@ rule call_strelka2:
         """
         mkdir -p {OUTDIR}/strelka2
         rm -rf {params.rundir}
-        mamba run -n strelka-env configureStrelkaGermlineWorkflow.py \
+        conda run -n strelka-env configureStrelkaGermlineWorkflow.py \
             --bam {input.bam} --referenceFasta {input.ref} --runDir {params.rundir}
-        mamba run -n strelka-env {params.rundir}/runWorkflow.py -m local -j {THREADS}
+        conda run -n strelka-env {params.rundir}/runWorkflow.py -m local -j {THREADS}
         cp {params.rundir}/results/variants/variants.vcf.gz {output.vcf}
         """
 
