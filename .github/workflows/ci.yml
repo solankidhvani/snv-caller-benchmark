@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Miniconda
+        uses: conda-incubator/setup-miniconda@v3
+        with:
+          environment-file: environment.yml
+          activate-environment: snv-benchmark
+          channels: bioconda,conda-forge,defaults
+
+      - name: Generate synthetic fixture
+        shell: bash -l {0}
+        run: python scripts/generate_fixture.py --outdir tests/fixtures --seed 7
+
+      - name: Run pipeline on fixture
+        shell: bash -l {0}
+        run: snakemake --cores 2 --use-conda
+
+      - name: Upload benchmark summary
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-summary
+          path: results/benchmark_summary.csv

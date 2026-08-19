@@ -1,0 +1,13 @@
+results/*
+!results/benchmark_summary.csv
+tests/fixtures/*.fastq
+tests/fixtures/ref.fa*
+tests/fixtures/*.dict
+data/raw/*
+data/reference/*
+!data/raw/.gitkeep
+!data/reference/.gitkeep
+.snakemake/
+__pycache__/
+*.pyc
+.DS_Store

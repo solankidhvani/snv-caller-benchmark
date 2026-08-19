@@ -1,0 +1,18 @@
+# snv-caller-benchmark configuration
+# Point these at your own data to benchmark on something other than the
+# committed synthetic fixture.
+
+reference: "tests/fixtures/ref.fa"
+reads_r1: "tests/fixtures/reads_R1.fastq"
+reads_r2: "tests/fixtures/reads_R2.fastq"
+truth_vcf: "tests/fixtures/truth.vcf"
+
+sample_name: "sample1"
+
+# Known sites for BQSR. Leave empty ([]) to run BQSR in "self-calibrate"
+# mode against an initial HaplotypeCaller pass instead (used for the
+# synthetic fixture, which has no public known-sites VCF).
+known_sites: []
+
+threads: 4
+outdir: "results"

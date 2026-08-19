@@ -1,0 +1,16 @@
+name: snv-benchmark
+channels:
+  - bioconda
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - snakemake-minimal=7.*
+  - bwa=0.7.17
+  - samtools=1.19
+  - bcftools=1.19
+  - gatk4=4.5.*
+  - lofreq=2.1.5
+  - pysam
+  - pandas
+  - matplotlib

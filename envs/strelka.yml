@@ -1,0 +1,12 @@
+# Strelka2's bioconda build is pinned to Python 2.7 internally and
+# conflicts with the Python 3 stack every other tool needs — see README
+# "Debugging notes". Keep it in its own environment, activated only for
+# the call_strelka2 rule.
+name: strelka-env
+channels:
+  - bioconda
+  - conda-forge
+  - defaults
+dependencies:
+  - python=2.7
+  - strelka=2.9.10
